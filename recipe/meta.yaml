@@ -134,6 +134,7 @@ about:
 extra:
   feedstock-name: jemalloc
   recipe-maintainers:
+    - jeongseok-meta
     - wesm
     - xhochy
     - matthiasdiener
