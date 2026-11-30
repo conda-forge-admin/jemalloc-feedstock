@@ -68,12 +68,17 @@ outputs:
       - files:
           recipe:
             - test.c
+            - test-aligned-alloc.c
         requirements:
           run:
             - ${{ compiler('c') }}
         script:
           - test -f $PREFIX/bin/jeprof
           - $CC -I$PREFIX/include -L$PREFIX/lib -ljemalloc test.c
+          - if: linux
+            then:
+              - $CC test-aligned-alloc.c -o test-aligned-alloc
+              - LD_PRELOAD=$PREFIX/lib/libjemalloc.so.2 ./test-aligned-alloc
   - package:
       name: lib${{ name }}-local
     build:
@@ -143,6 +148,7 @@ about:
 extra:
   feedstock-name: jemalloc
   recipe-maintainers:
+    - jeongseok-meta
     - wesm
     - xhochy
     - matthiasdiener
